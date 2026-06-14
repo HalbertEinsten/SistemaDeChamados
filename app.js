@@ -15,8 +15,16 @@ app.set('layout', 'layout');
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get('/', (req, res) => {
+/* app.get('/', (req, res) => {
     res.send('Sistema de Controle de Chamados Internos Rodando com Sucesso.');
+}); */
+
+const chamadoRotas = require('./routes/chamadoRoutes');
+
+app.use('/chamados', chamadoRotas);
+
+app.get('/', (req, res) => {
+    res.redirect('/chamados');
 });
 
 app.listen(PORT, () => {
