@@ -1,9 +1,22 @@
 const db = require('../models/database');
 
 const chamadoController = {
-    listar: (req, res) => {
-        res.send('[Controller] exibir chamados aqui!');
+   listar: (req, res) => {
+    const query = `
+            SELECT chamados.*, responsaveis.nome AS responsavel_nome 
+            FROM chamados
+            LEFT JOIN responsaveis ON chamados.responsavel_id = responsaveis.id
+            ORDER BY chamados.id DESC
+        `;
+        db.all(query, [], (err, chamados) => {
+            if (err) {
+                console.error("Erro ao buscar chamados:", err.message);
+                return res.status(500).send("Erro interno ao carregar o painel de chamados.");
+            }
+            res.render('index', { chamados: chamados });
+        });
     },
+    
     formularioCriar: (req, res) => {
         db.all("SELECT * FROM responsaveis", [], (err, funcionarios) => {
             if (err) {
