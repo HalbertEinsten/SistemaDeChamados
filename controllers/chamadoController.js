@@ -2,18 +2,60 @@ const db = require('../models/database');
 
 const chamadoController = {
     listar: (req, res) => {
-        const query = `
+        const { busca, status, responsavel } = req.query;
+        let query = `
             SELECT chamados.*, responsaveis.nome AS responsavel_nome 
             FROM chamados
             LEFT JOIN responsaveis ON chamados.responsavel_id = responsaveis.id
-            ORDER BY chamados.id DESC
+            WHERE 1=1
         `;
-        db.all(query, [], (err, chamados) => {
-            if (err) {
-                console.error("Erro ao buscar chamados:", err.message);
-                return res.status(500).send("Erro interno ao carregar o painel de chamados.");
+        
+        let parametros = [];
+        if (busca && busca.trim() !== "") {
+            query += ` AND (chamados.titulo LIKE ? OR chamados.descricao LIKE ?)`;
+            const termoBusca = `%${busca.trim()}%`;
+            parametros.push(termoBusca, termoBusca);
+        }
+        if (status && status.trim() !== "") {
+            query += ` AND chamados.status = ?`;
+            parametros.push(status.trim());
+        }
+        if (responsavel && responsavel.trim() !== "") {
+            if (responsavel === "nao_atribuido") {
+                query += ` AND chamados.responsavel_id IS NULL`;
+            } else {
+                query += ` AND chamados.responsavel_id = ?`;
+                parametros.push(responsavel.trim());
             }
-            res.render('index', { chamados: chamados });
+        }
+        query += ` ORDER BY chamados.id DESC`;
+        db.all(query, parametros, (err, chamados) => {
+            if (err) {
+                console.error("❌ Erro ao buscar chamados filtrados:", err.message);
+                return res.status(500).send("Erro ao carregar o painel.");
+            }
+            db.all("SELECT status FROM chamados", [], (errAll, todosChamados) => {
+                if (errAll) return res.status(500).send("Erro ao calcular métricas.");
+
+                let abertos = todosChamados.filter(c => c.status === 'Aberto').length;
+                let emAndamento = todosChamados.filter(c => c.status === 'Em andamento').length;
+                let resolvidos = todosChamados.filter(c => c.status === 'Resolvido' || c.status === 'Fechado').length;
+                db.all("SELECT * FROM responsaveis ORDER BY nome ASC", [], (errResp, listaResponsaveis) => {
+                    if (errResp) return res.status(500).send("Erro ao carregar lista de responsáveis.");
+                    res.render('index', { 
+                        chamados, 
+                        abertos, 
+                        emAndamento, 
+                        resolvidos,
+                        funcionarios: listaResponsaveis, // Enviado para popular o select
+                        valoresFiltro: { 
+                            busca: busca || "", 
+                            status: status || "", 
+                            responsavel: responsavel || "" 
+                        }
+                    });
+                });
+            });
         });
     },
 
