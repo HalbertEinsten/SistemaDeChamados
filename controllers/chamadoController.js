@@ -1,8 +1,8 @@
 const db = require('../models/database');
 
 const chamadoController = {
-   listar: (req, res) => {
-    const query = `
+    listar: (req, res) => {
+        const query = `
             SELECT chamados.*, responsaveis.nome AS responsavel_nome 
             FROM chamados
             LEFT JOIN responsaveis ON chamados.responsavel_id = responsaveis.id
@@ -16,14 +16,14 @@ const chamadoController = {
             res.render('index', { chamados: chamados });
         });
     },
-    
+
     formularioCriar: (req, res) => {
         db.all("SELECT * FROM responsaveis", [], (err, funcionarios) => {
             if (err) {
-                return res.status(500).send("Erro ao carregar os funcionários do banco.");
+                console.error("Erro ao carregar funcionários:", err.message);
+                return res.status(500).send("Erro interno ao carregar o formulário.");
             }
-            console.log("Funcionários carregados para o formulário:", funcionarios);
-            res.send('[Controller] exibir o formulário de cadastro com a lista de funcionários');
+            res.render('create', { funcionarios: funcionarios });
         });
     }
 };
