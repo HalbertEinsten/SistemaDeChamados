@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamado #<%= chamado.id %> - ServiceDesk</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/chamados">
+                <i class="bi bi-headset me-2"></i>ServiceDesk
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="mb-3">
+            <a href="/chamados" class="btn btn-link text-secondary p-0 text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i> Voltar para o Dashboard
+            </a>
+        </div>
+
+        <div class="card bg-white shadow-sm border-0 mb-4">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-muted small fw-bold">DETALHES DO TICKET</span>
+                    <h3 class="fw-bold text-dark mb-0">#<%= chamado.id %> - <%= chamado.titulo %></h3>
+                </div>
+                
+                <div>
+                    <% if (chamado.status === 'Aberto') { %>
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fs-6">Aberto</span>
+                    <% } else if (chamado.status === 'Em andamento') { %>
+                        <span class="badge bg-info-subtle text-info border border-info-subtle px-3 py-2 fs-6">Em Andamento</span>
+                    <% } else { %>
+                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-2 fs-6">Resolvido</span>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="card-body pt-4">
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <h6 class="fw-bold text-secondary small text-uppercase">Descrição do Problema</h6>
+                        <div class="p-3 bg-light rounded border text-dark" style="white-space: pre-wrap; min-height: 150px;"><%= chamado.descricao %></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="bg-light p-3 rounded border">
+                            <h6 class="fw-bold text-secondary small text-uppercase mb-3">Informações de Controle</h6>
+                            
+                            <div class="mb-3">
+                                <label class="text-muted small d-block">Técnico Responsável</label>
+                                <span class="fw-bold text-dark">
+                                    <i class="bi bi-person me-1 text-muted"></i>
+                                    <%= chamado.responsavel_nome || 'Não atribuído' %>
+                                </span>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="text-muted small d-block">Grau de Prioridade</label>
+                                <% if (chamado.prioridade === 'Alta') { %>
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Alta</span>
+                                <% } else if (chamado.prioridade === 'Média') { %>
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Média</span>
+                                <% } else { %>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Baixa</span>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
