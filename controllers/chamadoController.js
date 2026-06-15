@@ -25,7 +25,24 @@ const chamadoController = {
             }
             res.render('create', { funcionarios: funcionarios });
         });
+    },
+    salvar: (req, res) => {
+        const { titulo, descricao, prioridade, responsavel_id } = req.body;
+        const query = `
+            INSERT INTO chamados (titulo, descricao, prioridade, responsavel_id) 
+            VALUES (?, ?, ?, ?)
+        `;
+        db.run(query, [titulo, descricao, prioridade, responsavel_id], function(err) {
+            if (err) {
+                console.error("Erro ao inserir chamado no banco:", err.message);
+                return res.status(500).send("Erro ao salvar o chamado no banco de dados.");
+            }
+            console.log(`✅ Chamado #${this.lastID} criado com sucesso!`);
+            res.redirect('/chamados');
+        });
     }
 };
+
+
 
 module.exports = chamadoController;

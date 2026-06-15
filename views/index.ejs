@@ -1,103 +1,132 @@
-<% 
-    let abertos = chamados.filter(c => c.status === 'Aberto').length;
+<% let abertos=chamados.filter(c=> c.status === 'Aberto').length;
     let emAndamento = chamados.filter(c => c.status === 'Em andamento').length;
     let resolvidos = chamados.filter(c => c.status === 'Resolvido' || c.status === 'Fechado').length;
-%>
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card bg-white border-start border-danger border-4 shadow-sm">
-            <div class="card-body d-flex justify-content-between align-items-center">
-                <div>
-                    <h6 class="text-muted mb-1">Novos / Abertos</h6>
-                    <h3 class="fw-bold mb-0 text-danger"><%= abertos %></h3>
+    %>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card bg-white border-start border-danger border-4 shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Novos / Abertos</h6>
+                        <h3 class="fw-bold mb-0 text-danger">
+                            <%= abertos %>
+                        </h3>
+                    </div>
+                    <i class="bi bi-envelope-open text-danger fs-3"></i>
                 </div>
-                <i class="bi bi-envelope-open text-danger fs-3"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-white border-start border-warning border-4 shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Em Atendimento</h6>
+                        <h3 class="fw-bold mb-0 text-warning">
+                            <%= emAndamento %>
+                        </h3>
+                    </div>
+                    <i class="bi bi-gear-wide-connected text-warning fs-3"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-white border-start border-success border-4 shadow-sm">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Resolvidos</h6>
+                        <h3 class="fw-bold mb-0 text-success">
+                            <%= resolvidos %>
+                        </h3>
+                    </div>
+                    <i class="bi bi-check2-circle text-success fs-3"></i>
+                </div>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card bg-white border-start border-warning border-4 shadow-sm">
-            <div class="card-body d-flex justify-content-between align-items-center">
-                <div>
-                    <h6 class="text-muted mb-1">Em Atendimento</h6>
-                    <h3 class="fw-bold mb-0 text-warning"><%= emAndamento %></h3>
-                </div>
-                <i class="bi bi-gear-wide-connected text-warning fs-3"></i>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card bg-white border-start border-success border-4 shadow-sm">
-            <div class="card-body d-flex justify-content-between align-items-center">
-                <div>
-                    <h6 class="text-muted mb-1">Resolvidos</h6>
-                    <h3 class="fw-bold mb-0 text-success"><%= resolvidos %></h3>
-                </div>
-                <i class="bi bi-check2-circle text-success fs-3"></i>
-            </div>
-        </div>
-    </div>
-</div>
 
-<div class="card bg-white shadow-sm border-0">
-    <div class="card-header bg-transparent border-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
-        <h5 class="fw-bold text-dark mb-0">Painel Geral de Tickets</h5>
-    </div>
-    <div class="card-body">
-        
-        <% if (chamados.length === 0) { %>
-            <div class="text-center py-5">
-                <i class="bi bi-folder-x text-muted display-4"></i>
-                <p class="text-muted mt-2 mb-0">Nenhum chamado aberto no momento.</p>
-            </div>
-        <% } else { %>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mt-2">
-                    <thead class="table-light">
-                        <tr>
-                            <th>ID</th>
-                            <th>Título</th>
-                            <th>Responsável</th>
-                            <th>Prioridade</th>
-                            <th>Status</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <% chamados.forEach(chamado => { %>
-                            <tr>
-                                <td class="text-muted fw-bold">#<%= chamado.id %></td>
-                                <td>
-                                    <div class="fw-bold text-dark"><%= chamado.titulo %></div>
-                                    <small class="text-muted text-truncate d-inline-block" style="max-width: 300px;"><%= chamado.descricao %></small>
-                                </td>
-                                <td>
-                                    <i class="bi bi-person me-1 text-muted"></i>
-                                    <%= chamado.responsavel_nome || 'Não atribuído' %>
-                                </td>
-                                <td>
-                                    <% if (chamado.prioridade === 'Alta') { %>
-                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3">Alta</span>
-                                    <% } else if (chamado.prioridade === 'Média') { %>
-                                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3">Média</span>
-                                    <% } else { %>
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">Baixa</span>
-                                    <% } %>
-                                </td>
-                                <td>
-                                    <span class="badge bg-secondary rounded-pill px-3"><%= chamado.status %></span>
-                                </td>
-                                <td class="text-center">
-                                    <a href="/chamados/<%= chamado.id %>" class="btn btn-outline-dark btn-sm">
-                                        <i class="bi bi-eye me-1"></i> Gerenciar
-                                    </a>
-                                </td>
-                            </tr>
-                        <% }) %>
-                    </tbody>
-                </table>
-            </div>
-        <% } %>
+    <div class="card bg-white shadow-sm border-0">
+        <div class="card-header bg-transparent border-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold text-dark mb-0">Painel Geral de Tickets</h5>
+        </div>
+        <div class="card-body">
 
+            <% if (chamados.length===0) { %>
+                <div class="text-center py-5">
+                    <i class="bi bi-folder-x text-muted display-4"></i>
+                    <p class="text-muted mt-2 mb-0">Nenhum chamado aberto no momento.</p>
+                </div>
+                <% } else { %>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mt-2">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Título</th>
+                                    <th>Responsável</th>
+                                    <th>Prioridade</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% chamados.forEach(chamado=> { %>
+                                    <tr>
+                                        <td class="text-muted fw-bold">#<%= chamado.id %>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">
+                                                <%= chamado.titulo %>
+                                            </div>
+                                            <small class="text-muted text-truncate d-inline-block"
+                                                style="max-width: 300px;">
+                                                <%= chamado.descricao %>
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <i class="bi bi-person me-1 text-muted"></i>
+                                            <%= chamado.responsavel_nome || 'Não atribuído' %>
+                                        </td>
+                                        <td>
+                                            <% if (chamado.prioridade==='Alta' ) { %>
+                                                <span
+                                                    class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3">Alta</span>
+                                                <% } else if (chamado.prioridade==='Média' ) { %>
+                                                    <span
+                                                        class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3">Média</span>
+                                                    <% } else { %>
+                                                        <span
+                                                            class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">Baixa</span>
+                                                        <% } %>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary rounded-pill px-3">
+                                                <%= chamado.status %>
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-flex justify-content-center gap-1">
+
+                                                <a href="/chamados/<%= chamado.id %>"
+                                                    class="btn btn-outline-dark btn-sm">
+                                                    <i class="bi bi-eye me-1"></i> Visualizar
+                                                </a>
+
+                                                <form action="/chamados/<%= chamado.id %>/excluir" method="POST"
+                                                    class="d-inline"
+                                                    onsubmit="return confirm('Tem certeza que deseja excluir este chamado?');">
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                        <i class="bi bi-trash me-1"></i> Excluir
+                                                    </button>
+                                                </form>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                    <% } %>
+
+        </div>
     </div>
-</div>
