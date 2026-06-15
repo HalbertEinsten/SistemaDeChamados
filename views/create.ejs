@@ -1,6 +1,6 @@
 <div class="row justify-content-center">
     <div class="col-md-8">
-        
+
         <div class="mb-3">
             <a href="/chamados" class="text-decoration-none text-muted">
                 <i class="bi bi-arrow-left"></i> Voltar para o Dashboard
@@ -13,22 +13,26 @@
                 <p class="text-muted small">Informações do Ticket.</p>
             </div>
             <div class="card-body">
-                
+
                 <form action="/chamados/novo" method="POST">
-                    
+
                     <div class="mb-3">
                         <label for="titulo" class="form-label fw-bold small text-secondary">Título do Problema</label>
-                        <input type="text" class="form-control" id="titulo" name="titulo" placeholder="Titulo do chamado..." required>
+                        <input type="text" class="form-control" id="titulo" name="titulo"
+                            placeholder="Titulo do chamado..." required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="descricao" class="form-label fw-bold small text-secondary">Descrição Detalhada</label>
-                        <textarea class="form-control" id="descricao" name="descricao" rows="4" placeholder="Descrição do chamado..." required></textarea>
+                        <label for="descricao" class="form-label fw-bold small text-secondary">Descrição
+                            Detalhada</label>
+                        <textarea class="form-control" id="descricao" name="descricao" rows="4"
+                            placeholder="Descrição do chamado..." required></textarea>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="prioridade" class="form-label fw-bold small text-secondary">Grau de Prioridade</label>
+                            <label for="prioridade" class="form-label fw-bold small text-secondary">Grau de
+                                Prioridade</label>
                             <select class="form-select" id="prioridade" name="prioridade" required>
                                 <option value="" disabled selected>Selecione uma opção...</option>
                                 <option value="Baixa">🟢 Baixa</option>
@@ -38,14 +42,19 @@
                         </div>
 
                         <div class="col-md-6 mb-3">
-                            <label for="responsavel_id" class="form-label fw-bold small text-secondary">Atribuição de Responsável</label>
-                            <select class="form-select" id="responsavel_id" name="responsavel_id" required>
-                                <option value="" disabled selected>Selecione um funcionário...</option>
-                                <% funcionarios.forEach(funcionario => { %>
-                                    <option value="<%= funcionario.id %>"><%= funcionario.nome %></option>
-                                <% }) %>
+                            <label for="responsavel_id" class="form-label fw-bold small text-secondary">Atribuição de
+                                Responsável</label>
+                            <select class="form-select" id="responsavel_id" name="responsavel_id">
+                                <option value="">Seleção automatica</option>
+
+                                <% funcionarios.forEach(funcionario=> { %>
+                                    <option value="<%= funcionario.id %>">👤 <%= funcionario.nome %>
+                                    </option>
+                                    <% }) %>
                             </select>
-                            
+                            <div class="form-text text-muted" style="font-size: 0.75rem;">
+                                Selecione um técnico específico ou deixe no automático para balanceamento de carga.
+                            </div>
                         </div>
                     </div>
 
