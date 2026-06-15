@@ -7,5 +7,6 @@ router.get('/novo', chamadoController.formularioCriar);
 
 router.post('/novo', chamadoController.salvar);
 router.get('/:id', chamadoController.detalhes);
+router.post('/:id/excluir', chamadoController.deletar);
 
 module.exports = router;

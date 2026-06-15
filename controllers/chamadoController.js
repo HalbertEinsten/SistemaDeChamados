@@ -139,6 +139,19 @@ const chamadoController = {
             }
             res.render('detail', { chamado });
         });
+    },
+    deletar: (req, res) => {
+        const { id } = req.params;
+        const query = `DELETE FROM chamados WHERE id = ?`;
+
+        db.run(query, [id], function(err) {
+            if (err) {
+                console.error("❌ Erro ao excluir chamado:", err.message);
+                return res.status(500).send("Erro ao tentar excluir o chamado.");
+            }
+            console.log(`🗑️ Chamado #${id} foi excluído do sistema.`);
+            res.redirect('/chamados');
+        });
     }
 };
 
